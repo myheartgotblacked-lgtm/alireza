@@ -8,39 +8,59 @@ export default {
       "Access-Control-Allow-Origin": allowedOrigin,
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
-      "Content-Type": "application/json"
+      "Content-Type": "application/json; charset=UTF-8"
     };
 
-    if (origin !== allowedOrigin) {
-      return new Response(JSON.stringify({ error: "Forbidden" }), {
-        status: 403,
+    const json = (data, status = 200) =>
+      new Response(JSON.stringify(data), {
+        status,
         headers
       });
+
+    if (origin !== allowedOrigin) {
+      return json({ ok: false, error: "Forbidden" }, 403);
     }
 
     if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers });
-    }
-
-    if (request.method !== "POST") {
-      return new Response(JSON.stringify({ error: "Method not allowed" }), {
-        status: 405,
+      return new Response(null, {
+        status: 204,
         headers
       });
     }
 
+    if (request.method !== "POST") {
+      return json({
+        ok: false,
+        error: "Method not allowed"
+      }, 405);
+    }
+
     try {
+      if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
+        return json({
+          ok: false,
+          error: "Server configuration missing"
+        }, 500);
+      }
+
       const data = await request.json();
+
       const name = String(data.name || "").trim();
       const contact = String(data.contact || "").trim();
       const service = String(data.service || "").trim();
 
-      if (!name || !contact || !service ||
-          name.length > 100 || contact.length > 150 || service.length > 200) {
-        return new Response(JSON.stringify({ error: "Invalid order data" }), {
-          status: 400,
-          headers
-        });
+      if (
+        !name ||
+        !contact ||
+        !service ||
+        name.length > 100 ||
+        contact.length > 150 ||
+        service.length > 200
+      ) {
+        return json({
+          ok: false,
+          error: "Invalid order data"
+        }, 400);
       }
 
       const message =
@@ -53,7 +73,9 @@ export default {
         `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json"
+          },
           body: JSON.stringify({
             chat_id: env.TELEGRAM_CHAT_ID,
             text: message
@@ -61,22 +83,27 @@ export default {
         }
       );
 
-      if (!telegramResponse.ok) {
-        return new Response(JSON.stringify({ error: "Telegram delivery failed" }), {
-          status: 502,
-          headers
-        });
+      const telegramResult = await telegramResponse.json();
+
+      if (!telegramResponse.ok || !telegramResult.ok) {
+        return json({
+          ok: false,
+          error: "Telegram delivery failed"
+        }, 502);
       }
 
-      return new Response(JSON.stringify({ success: true }), {
-        status: 200,
-        headers
+      return json({
+        ok: true,
+        message: "Order sent successfully"
       });
-    } catch {
-      return new Response(JSON.stringify({ error: "Invalid request" }), {
-        status: 400,
-        headers
-      });
+
+    } catch (error) {
+      console.error("ALI PLAY Worker error:", error);
+
+      return json({
+        ok: false,
+        error: "Internal server error"
+      }, 500);
     }
   }
 };

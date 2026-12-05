@@ -5,10 +5,11 @@ export default {
     const origin = request.headers.get("Origin");
 
     const headers = {
+      "Content-Type": "application/json; charset=UTF-8",
       "Access-Control-Allow-Origin": allowedOrigin,
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
-      "Content-Type": "application/json; charset=UTF-8"
+      "Vary": "Origin"
     };
 
     const json = (data, status = 200) =>
@@ -17,14 +18,24 @@ export default {
         headers
       });
 
-    if (origin !== allowedOrigin) {
+    // CORS protection
+    if (origin && origin !== allowedOrigin) {
       return json({ ok: false, error: "Forbidden" }, 403);
     }
 
+    // Browser preflight
     if (request.method === "OPTIONS") {
       return new Response(null, {
         status: 204,
         headers
+      });
+    }
+
+    // Worker health check
+    if (request.method === "GET") {
+      return json({
+        ok: true,
+        message: "ALI PLAY Worker is running"
       });
     }
 
@@ -35,20 +46,41 @@ export default {
       }, 405);
     }
 
+    if (origin !== allowedOrigin) {
+      return json({
+        ok: false,
+        error: "Invalid website origin"
+      }, 403);
+    }
+
     try {
+      // Check Cloudflare environment variables
       if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
+        console.error("Telegram environment variables are missing");
+
         return json({
           ok: false,
           error: "Server configuration missing"
         }, 500);
       }
 
-      const data = await request.json();
+      // Read request body
+      let data;
+
+      try {
+        data = await request.json();
+      } catch {
+        return json({
+          ok: false,
+          error: "Invalid JSON"
+        }, 400);
+      }
 
       const name = String(data.name || "").trim();
       const contact = String(data.contact || "").trim();
       const service = String(data.service || "").trim();
 
+      // Validate order fields
       if (
         !name ||
         !contact ||
@@ -63,12 +95,14 @@ export default {
         }, 400);
       }
 
+      // Create Telegram message
       const message =
         "🎮 سفارش جدید ALI PLAY\n\n" +
         "👤 نام: " + name + "\n" +
         "📞 راه ارتباطی: " + contact + "\n" +
         "🛒 سرویس: " + service;
 
+      // Send message to Telegram
       const telegramResponse = await fetch(
         `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,
         {
@@ -86,12 +120,19 @@ export default {
       const telegramResult = await telegramResponse.json();
 
       if (!telegramResponse.ok || !telegramResult.ok) {
+        console.error(
+          "Telegram API error:",
+          telegramResult.description || telegramResponse.status
+        );
+
         return json({
           ok: false,
-          error: "Telegram delivery failed"
+          error: "Telegram delivery failed",
+          message: telegramResult.description || "Telegram API error"
         }, 502);
       }
 
+      // Successful response for website
       return json({
         ok: true,
         message: "Order sent successfully"

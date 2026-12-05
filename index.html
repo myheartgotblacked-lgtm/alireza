@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090610">
 <title>ALI PLAY | بازی با علیرضا</title>
 
 <style>
@@ -60,9 +61,15 @@ body::before {
 }
 
 @keyframes float {
-  from { transform: translateY(105vh) scale(.5); opacity: 0; }
+  from {
+    transform: translateY(105vh) scale(.5);
+    opacity: 0;
+  }
   20% { opacity: .8; }
-  to { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+  to {
+    transform: translateY(-10vh) scale(1.5);
+    opacity: 0;
+  }
 }
 
 header {
@@ -119,8 +126,14 @@ nav a:hover { color: var(--pink); }
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(35px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .tag {
@@ -438,17 +451,31 @@ footer strong {
   color: white;
 }
 
+.confirm:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
 .close {
   background: #ffffff12;
   color: white;
 }
 
 @media(max-width:650px) {
-  header { padding: 0 5%; height: 70px; }
+  header {
+    padding: 0 5%;
+    height: 70px;
+  }
+
   nav { gap: 12px; }
   nav a { font-size: 11px; }
   .logo { font-size: 20px; }
-  .profile { flex-direction: column; text-align: center; }
+
+  .profile {
+    flex-direction: column;
+    text-align: center;
+  }
+
   .section { padding: 50px 5%; }
   .hero { min-height: 480px; }
 }
@@ -461,6 +488,7 @@ footer strong {
 
 <header>
   <div class="logo">ALI <span>PLAY</span></div>
+
   <nav>
     <a href="#home">خانه</a>
     <a href="#profile">پروفایل</a>
@@ -470,6 +498,7 @@ footer strong {
 
 <section class="hero" id="home">
   <div class="hero-content">
+
     <div class="tag">✦ دنیای اختصاصی ALI PLAY ✦</div>
 
     <h1>
@@ -486,28 +515,37 @@ footer strong {
     <a href="#services" class="primary-btn">
       مشاهده خدمات ✦
     </a>
+
   </div>
 </section>
 
 <section class="section" id="profile">
+
   <h2 class="section-title">پروفایل اختصاصی</h2>
   <p class="section-subtitle">با علیرضا بیشتر آشنا شو</p>
 
   <div class="profile">
+
     <div class="avatar">👑</div>
+
     <div class="profile-info">
       <h2>علیرضا</h2>
+
       <p>
         همراه بازی و گفت‌وگوهای آنلاین.
         آماده برای تجربه‌های سرگرم‌کننده در دنیای بازی.
       </p>
+
       <span class="online">پروفایل ALI PLAY</span>
     </div>
+
   </div>
 </section>
 
 <section class="section" id="services">
+
   <h2 class="section-title">خدمات ویژه</h2>
+
   <p class="section-subtitle">
     سرویس مورد علاقه‌ات رو انتخاب کن
   </p>
@@ -521,7 +559,11 @@ footer strong {
       <p class="description">یک ساعت بازی آنلاین</p>
       <div class="price">۱,۵۰۰,۰۰۰ <small>تومان</small></div>
       <div class="duration">مدت: ۶۰ دقیقه</div>
-      <button class="order-btn" onclick="order('بازی با علی','۱,۵۰۰,۰۰۰ تومان')">انتخاب سرویس</button>
+
+      <button class="order-btn"
+        onclick="order('بازی با علی','۱,۵۰۰,۰۰۰ تومان')">
+        انتخاب سرویس
+      </button>
     </div>
 
     <div class="card">
@@ -530,7 +572,11 @@ footer strong {
       <p class="description">گفت‌وگوی اختصاصی با علی</p>
       <div class="price">۵۰۰,۰۰۰ <small>تومان</small></div>
       <div class="duration">مدت: ۱۵ دقیقه</div>
-      <button class="order-btn" onclick="order('چت با علی','۵۰۰,۰۰۰ تومان')">انتخاب سرویس</button>
+
+      <button class="order-btn"
+        onclick="order('چت با علی','۵۰۰,۰۰۰ تومان')">
+        انتخاب سرویس
+      </button>
     </div>
 
     <div class="card">
@@ -539,7 +585,11 @@ footer strong {
       <p class="description">گفت‌وگوی صوتی آنلاین</p>
       <div class="price">۱,۰۰۰,۰۰۰ <small>تومان</small></div>
       <div class="duration">مدت: ۳۰ دقیقه</div>
-      <button class="order-btn" onclick="order('Voice Chat','۱,۰۰۰,۰۰۰ تومان')">انتخاب سرویس</button>
+
+      <button class="order-btn"
+        onclick="order('Voice Chat','۱,۰۰۰,۰۰۰ تومان')">
+        انتخاب سرویس
+      </button>
     </div>
 
     <div class="card">
@@ -548,7 +598,11 @@ footer strong {
       <p class="description">بازی و گفت‌وگوی آنلاین</p>
       <div class="price">۱۳,۵۰۰,۰۰۰ <small>تومان</small></div>
       <div class="duration">مدت: ۸ ساعت</div>
-      <button class="order-btn" onclick="order('همراهی آنلاین ۸ ساعته','۱۳,۵۰۰,۰۰۰ تومان')">انتخاب سرویس</button>
+
+      <button class="order-btn"
+        onclick="order('همراهی آنلاین ۸ ساعته','۱۳,۵۰۰,۰۰۰ تومان')">
+        انتخاب سرویس
+      </button>
     </div>
 
     <div class="card featured">
@@ -556,9 +610,13 @@ footer strong {
       <div class="card-icon">💜</div>
       <h3>همراهی آنلاین ۲۴ ساعته</h3>
       <p class="description">تجربه ویژه سرگرمی آنلاین</p>
-      <div class="price">۷۷,۷۷۷,۷۷۷ <small>تومان</small></div>
+      <div class="price">۷۰,۰۰۰,۰۰۰ <small>تومان</small></div>
       <div class="duration">مدت: ۲۴ ساعت</div>
-      <button class="order-btn" onclick="order('همراهی آنلاین ۲۴ ساعته','۷۰,۰۰۰,۰۰۰ تومان')">انتخاب سرویس</button>
+
+      <button class="order-btn"
+        onclick="order('همراهی آنلاین ۲۴ ساعته','۷۰,۰۰۰,۰۰۰ تومان')">
+        انتخاب سرویس
+      </button>
     </div>
 
   </div>
@@ -572,37 +630,75 @@ footer strong {
 </footer>
 
 <div class="modal" id="modal">
+
   <div class="modal-box">
+
     <h2>ثبت درخواست 💜</h2>
+
     <p id="serviceInfo"></p>
-    <input id="customerName" type="text" placeholder="نام شما">
-    <input id="customerContact" type="text" placeholder="راه ارتباطی شما">
+
+    <input
+      id="customerName"
+      type="text"
+      maxlength="80"
+      placeholder="نام شما"
+      autocomplete="name"
+    >
+
+    <input
+      id="customerContact"
+      type="text"
+      maxlength="150"
+      placeholder="راه ارتباطی شما"
+      autocomplete="off"
+    >
+
     <div class="modal-actions">
-      <button class="confirm" onclick="submitOrder()">ثبت درخواست</button>
-      <button class="close" onclick="closeModal()">بستن</button>
+
+      <button class="confirm" id="submitButton"
+        onclick="submitOrder()">
+        ثبت درخواست
+      </button>
+
+      <button class="close" onclick="closeModal()">
+        بستن
+      </button>
+
     </div>
+
   </div>
 </div>
 
 <script>
+"use strict";
+
 // Floating particles
 const particleBox = document.getElementById('particles');
 
 for (let i = 0; i < 45; i++) {
   const particle = document.createElement('div');
+
   particle.className = 'particle';
   particle.style.left = Math.random() * 100 + '%';
-  particle.style.animationDuration = (8 + Math.random() * 15) + 's';
-  particle.style.animationDelay = (-Math.random() * 20) + 's';
+  particle.style.animationDuration =
+    (8 + Math.random() * 15) + 's';
+  particle.style.animationDelay =
+    (-Math.random() * 20) + 's';
   particle.style.opacity = Math.random();
+
   particleBox.appendChild(particle);
 }
 
-// Order modal
+// Order system
 let selectedService = '';
+let sendingOrder = false;
+
+const WORKER_URL =
+  'https://alireza.myheartgotblacked.workers.dev/';
 
 function order(name, price) {
   selectedService = name + ' - ' + price;
+
   document.getElementById('serviceInfo').textContent =
     'سرویس انتخابی: ' + selectedService;
 
@@ -610,33 +706,110 @@ function order(name, price) {
 }
 
 function closeModal() {
+  if (sendingOrder) return;
+
   document.getElementById('modal').classList.remove('active');
 }
 
-function submitOrder() {
-  const name = document.getElementById('customerName').value.trim();
-  const contact = document.getElementById('customerContact').value.trim();
+async function submitOrder() {
+  if (sendingOrder) return;
+
+  const name =
+    document.getElementById('customerName').value.trim();
+
+  const contact =
+    document.getElementById('customerContact').value.trim();
+
+  const submitButton =
+    document.getElementById('submitButton');
 
   if (!name || !contact) {
     alert('لطفاً نام و راه ارتباطی را وارد کنید.');
     return;
   }
 
-  const message =
-    'درخواست جدید ALI PLAY\n' +
-    'نام: ' + name + '\n' +
-    'راه ارتباطی: ' + contact + '\n' +
-    'سرویس: ' + selectedService;
+  if (!selectedService) {
+    alert('لطفاً ابتدا یک سرویس انتخاب کنید.');
+    return;
+  }
 
-  alert('درخواست شما آماده شد!\n\n' + message +
-    '\n\nبرای دریافت سفارش باید سیستم ارسال پیام به سرور متصل شود.');
+  if (name.length > 80 || contact.length > 150) {
+    alert('طول اطلاعات واردشده بیش از حد مجاز است.');
+    return;
+  }
 
-  closeModal();
+  sendingOrder = true;
+  submitButton.disabled = true;
+  submitButton.textContent = 'در حال ارسال...';
+
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: 'POST',
+
+      headers: {
+        'Content-Type': 'application/json'
+      },
+
+      body: JSON.stringify({
+        name: name,
+        contact: contact,
+        service: selectedService
+      })
+    });
+
+    let result;
+
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error('پاسخ سرور قابل خواندن نیست.');
+    }
+
+    if (!response.ok || !result.ok) {
+      throw new Error(
+        result.error || 'ارسال سفارش ناموفق بود.'
+      );
+    }
+
+    alert('درخواست شما با موفقیت ثبت شد 💜');
+
+    document.getElementById('customerName').value = '';
+    document.getElementById('customerContact').value = '';
+
+    selectedService = '';
+
+    document.getElementById('modal').classList.remove('active');
+
+  } catch (error) {
+    console.error('ALI PLAY order error:', error);
+
+    alert(
+      'ارسال درخواست انجام نشد.\n' +
+      'لطفاً کمی بعد دوباره تلاش کنید.'
+    );
+
+  } finally {
+    sendingOrder = false;
+    submitButton.disabled = false;
+    submitButton.textContent = 'ثبت درخواست';
+  }
 }
 
 // Close modal by clicking outside
-document.getElementById('modal').addEventListener('click', function(e) {
-  if (e.target === this) closeModal();
+document.getElementById('modal').addEventListener(
+  'click',
+  function(event) {
+    if (event.target === this) {
+      closeModal();
+    }
+  }
+);
+
+// Close modal with Escape
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    closeModal();
+  }
 });
 </script>
 
